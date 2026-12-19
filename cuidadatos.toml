@@ -1,0 +1,6 @@
+# Revisión de datos personales antes de publicar: https://github.com/LuisReinoso/cuidadatos
+# Cédula de ejemplo inventada que usa la documentación.
+ignorar_valores = ["1700000000", "1710000009"]
+
+# Frases que nombran una acusación para enseñar a no hacerla, no para hacerla.
+lenguaje_permitido = ["El contratista estafó", "como ilegales"]

@@ -4,7 +4,7 @@ name: Publicar sitio
 on:
   push:
     branches: [main]
-    paths: ["informes/**", ".github/workflows/pages.yml"]
+    paths: ["informes/**", "src/**", "tests/**", "cuidadatos.toml", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,16 @@ jobs:
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Si una prueba o la revisión de datos personales falla, el sitio no se publica.
+      - run: pip install -e ".[dev]" && pytest -q
+      - uses: LuisReinoso/cuidadatos@v0.1.0
+        with:
+          argumentos: --historial
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
