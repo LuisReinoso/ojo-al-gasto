@@ -132,13 +132,14 @@
     <summary>Ver el texto sugerido para preguntar</summary>
     <blockquote id="pedido-{{ loop.index }}">{{ p.pedido }}</blockquote>
     <button type="button" class="boton secundario" data-copiar="pedido-{{ loop.index }}">Copiar el texto</button>
+    <a class="boton" href="../solicitud.html?entidad={{ archivo_entidad|replace('.toml', '')|urlencode }}&amp;pedido={{ p.pedido|urlencode }}">Armar la carta con esta pregunta</a>
   </details>
 </div>
 {% endfor %}
 
 <h3 id="como-preguntar" style="font-size:1.2rem;margin-top:2rem">Cómo presentar su pregunta</h3>
 <ol class="pasos">
-  <li>Escriba una carta a la máxima autoridad de la entidad. Incluya su nombre, su cédula, un correo para la respuesta y la información que pide. Puede usar el texto sugerido.</li>
+  <li>Escriba una carta a la máxima autoridad de la entidad. Incluya su nombre, su cédula, un correo para la respuesta y la información que pide. Puede usar el texto sugerido, o <a href="../solicitud.html?entidad={{ archivo_entidad|replace('.toml', '')|urlencode }}">armar la carta aquí</a>: sus datos no salen de su equipo.</li>
   <li>Preséntela en la ventanilla de la entidad o en línea en el <a href="{{ solicitud_js.portal }}" target="_blank" rel="noopener">Portal Nacional de Transparencia</a>. No necesita explicar para qué la quiere (LOTAIP, art. 31).</li>
   <li>Guarde el comprobante de recepción. Desde esa fecha corre el plazo.</li>
   <li>La entidad debe responder en {{ solicitud_js.dias }} días, o en {{ solicitud_js.dias + solicitud_js.prorroga }} si le avisa una prórroga (LOTAIP, art. 34).</li>

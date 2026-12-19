@@ -62,7 +62,7 @@ base_derecho = "los artículos 18 numeral 2 y 91 de la Constitución de la Repú
 base_formato = "los artículos 31 numerales 3 y 5 y 33 de la LOTAIP; no se considera respuesta suficiente la sola remisión a un enlace web (art. 38)"
 base_reserva = "artículo 37 de la LOTAIP"
 texto_plazo_solicitud = "De acuerdo con el artículo 34 de la LOTAIP, la entidad debe responder en un plazo de diez (10) días, prorrogable por cinco (5) días más por causas justificadas que deben comunicarse al solicitante antes del vencimiento (art. 13 del Reglamento). La falta de respuesta en ese plazo constituye denegación de acceso a la información (art. 4 numeral 3 de la LOTAIP)."
-si_no_responde = "la falta de respuesta es denegación (LOTAIP art. 4 núm. 3). Puede pedir la gestión oficiosa a la Defensoría del Pueblo dentro de 30 días desde el vencimiento (arts. 40-41) o presentar una acción de acceso a la información pública ante un juez (Constitución art. 91). El silencio administrativo positivo no aplica (COA art. 207)."
+si_no_responde = "la falta de respuesta es denegación (LOTAIP art. 4 núm. 3). Puede pedir la gestión oficiosa a la Defensoría del Pueblo dentro de 30 días desde el vencimiento (arts. 40-41) o presentar una acción de acceso a la información pública ante un juez (Constitución art. 91). El silencio administrativo positivo no aplica (COA art. 207, reformado por la Disposición Reformatoria Sexta de la LOTAIP)."
 
 [lotaip.plazos]
 # La LOTAIP art. 34 dice "plazo" (días calendario, como lo lee la guía DEPE-DPE-035-2023 de la Defensoría);

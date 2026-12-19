@@ -14,7 +14,7 @@
 <p>Yo, {{ nombre }}, con cédula de ciudadanía No. {{ cedula }}, en ejercicio del derecho de acceso a la información pública reconocido en {{ l.base_derecho }}, solicito comedidamente que se me entregue la siguiente información:</p>
 <p class="pedido">{{ pedido }}</p>
 <p>Pido que la información se entregue en formato digital y abierto (hojas de cálculo CSV o XLSX para los datos, y PDF para los documentos), según {{ l.base_formato }}. Si alguna parte de la información estuviera clasificada como reservada o confidencial, solicito que se me indique la resolución que lo dispone y que se entregue el resto, conforme al {{ l.base_reserva }}.</p>
-<p>{{ l.texto_plazo_solicitud }} Contados desde la presentación de esta solicitud, el plazo vence el <b>{{ plazos.calendario }}</b>, o el <b>{{ plazos.calendario_prorroga }}</b> si la entidad notifica una prórroga motivada.</p>
+<p>{{ l.texto_plazo_solicitud }} Contado en días calendario desde la presentación de esta solicitud, como lo lee la Defensoría del Pueblo, el plazo vence el <b>{{ plazos.calendario }}</b>, o el <b>{{ plazos.calendario_prorroga }}</b> si la entidad notifica una prórroga motivada.</p>
 <p>Recibiré la respuesta en el correo electrónico {{ correo }}{% if telefono %} y en el teléfono {{ telefono }}{% endif %}.</p>
 <p>Atentamente,</p>
 <p class="firma">______________________________<br>{{ nombre }}<br>C.C. {{ cedula }}</p>

@@ -47,6 +47,7 @@ RO 449, 20-oct-2008. Compilación Lexis con última modificación 30-may-2024. U
 | 24 | Los GAD publican además las actas del concejo y sus comisiones, los planes de desarrollo y de uso del suelo y los trámites de sus servicios. |
 | 31 | Calidad: datos abiertos reutilizables (núm. 3), sin acreditar interés (núm. 4), en el formato pedido (núm. 5). |
 | 32 | Solicitud física o electrónica con identificación, contacto, descripción precisa y formato deseado. |
+| 33 | La entidad debe propiciar la entrega en formato digital, salvo que se pida en físico; en ese caso, el costo no puede exceder el del material. |
 | 34 | Plazo de 10 días, prorrogable 5 por causas justificadas que se informen al solicitante. |
 | 35 | No hay obligación de crear información, pero recopilar información dispersa no cuenta como crear. |
 | 37 | Si un documento mezcla información pública y reservada, se entrega una versión pública. |

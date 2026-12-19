@@ -1,7 +1,7 @@
 {
-  "herramienta": "veeduria-ec 0.1.0",
-  "comando": "veeduria auditar entidades/ibarra.toml --anios 2025 2026",
-  "generado": "2026-10-11T10:03:26",
+  "herramienta": "veeduria-ec desarrollo",
+  "comando": null,
+  "generado": "2026-12-19T11:27:10",
   "fuentes": {
     "SERCOP (OCDS, CC BY 3.0 EC)": "https://datosabiertos.compraspublicas.gob.ec/PLATAFORMA/datos-abiertos",
     "Portal Nacional de Transparencia (Defensoría del Pueblo)": "https://transparencia.dpe.gob.ec"
@@ -81,63 +81,75 @@
     },
     {
       "archivo": "sercop/ocds_2026_01.zip",
-      "descargado": "2026-10-11T08:15:44",
-      "bytes": 580848,
-      "sha256": "3cb2eb11639991ca67d8e37bd33fe3ca909ad965407e8267f762706464267ded"
+      "descargado": "2026-12-19T11:25:55",
+      "bytes": 598999,
+      "sha256": "1f9788e5939a4c002fe2704149cdf518cf7f0bb53715c11ab957d0bd1271e0e2"
     },
     {
       "archivo": "sercop/ocds_2026_02.zip",
-      "descargado": "2026-10-11T08:15:44",
-      "bytes": 1975389,
-      "sha256": "066ba861ec642d050ad4119f0d5e550dfda89910855ced6e098d50fad509a886"
+      "descargado": "2026-12-19T11:26:05",
+      "bytes": 2042761,
+      "sha256": "08c99b3304b598622ee1a50645205190ad083ea4b887cabe84bc3bda325b5031"
     },
     {
       "archivo": "sercop/ocds_2026_03.zip",
-      "descargado": "2026-10-11T08:15:45",
-      "bytes": 2931091,
-      "sha256": "c954f5c943d0a052bd3720603237e9fe9d86bac605464f31c0d15d5ac0665a8d"
+      "descargado": "2026-12-19T11:26:13",
+      "bytes": 3164181,
+      "sha256": "8eb368a1f33c19d8fe0de61d1b60716181c24d3943e744d48b408efe3c8f6e77"
     },
     {
       "archivo": "sercop/ocds_2026_04.zip",
-      "descargado": "2026-10-11T08:15:46",
-      "bytes": 2917529,
-      "sha256": "4644e72216bb6ae562da86ac3e1b1d6c67fa1e670e8b7f931c111ad30476aa77"
+      "descargado": "2026-12-19T11:26:18",
+      "bytes": 3123751,
+      "sha256": "b9335057af76aa339b249bb8b72a4d7023bdbe10f4a4e3733c4f306776d1328d"
     },
     {
       "archivo": "sercop/ocds_2026_05.zip",
-      "descargado": "2026-10-11T08:15:48",
-      "bytes": 2026185,
-      "sha256": "a6c3fb657263167c2f0574c59135bdf3084b5dffb329265472b553dedaa55587"
+      "descargado": "2026-12-19T11:26:25",
+      "bytes": 2176845,
+      "sha256": "12bc0e109830a183f8fd577387bdf4a257387ae93bbad7a0bbda9d3242646545"
     },
     {
       "archivo": "sercop/ocds_2026_06.zip",
-      "descargado": "2026-10-11T08:15:48",
-      "bytes": 2617560,
-      "sha256": "56a9333ab587f5cb26abaf4ccae461460ebbe94b9e72bb8bfe37b4bd657dba10"
+      "descargado": "2026-12-19T11:26:35",
+      "bytes": 2856253,
+      "sha256": "53d1a04b000b28dfb9238fc82895103f2d974814cd17d843df018536af7e1034"
     },
     {
       "archivo": "sercop/ocds_2026_07.zip",
-      "descargado": "2026-10-11T08:15:49",
-      "bytes": 2493215,
-      "sha256": "bb0cc3c6f31d7d68fe3d98733c1a01e2dfb89f3ed1aebc2131a97af37ef5680e"
+      "descargado": "2026-12-19T11:26:44",
+      "bytes": 2832758,
+      "sha256": "a6f47e8b23db6887f5d0cef25d61582f381e02d46a683c985384aa299307ed4c"
     },
     {
       "archivo": "sercop/ocds_2026_08.zip",
-      "descargado": "2026-10-11T08:15:50",
-      "bytes": 1693699,
-      "sha256": "3f2502e44705bfe78ba44026496bb60645f6b0af232123dbe0d7d618e8841216"
+      "descargado": "2026-12-19T11:26:46",
+      "bytes": 2189646,
+      "sha256": "589832bf852a6d46e0b2cbb11af92cbbbcb326a78f9b5d4d9bafabd9aed93c86"
     },
     {
       "archivo": "sercop/ocds_2026_09.zip",
-      "descargado": "2026-10-11T08:15:50",
-      "bytes": 1012529,
-      "sha256": "4143cd9221f7bd8593f66429943868576d1dce6fc93d396abb1723f021ca8964"
+      "descargado": "2026-12-19T11:26:47",
+      "bytes": 1947021,
+      "sha256": "ef9e50fc0a3646f5a569d7b66d67fb46ad1ff3b9a2396db4a1a981dfe5478493"
     },
     {
       "archivo": "sercop/ocds_2026_10.zip",
-      "descargado": "2026-10-11T08:15:51",
-      "bytes": 217807,
-      "sha256": "4a9094d80d4e2eb57736fa84854ea194ef69adc63dc716d4937c7a612b80c07b"
+      "descargado": "2026-12-19T11:26:47",
+      "bytes": 1976589,
+      "sha256": "580e6abfd527c90d03a17d89fc80e8610e48fc087c7e6c0767dbdec584aad6e3"
+    },
+    {
+      "archivo": "sercop/ocds_2026_11.zip",
+      "descargado": "2026-12-19T11:26:47",
+      "bytes": 1324529,
+      "sha256": "30cc7e574a3c342af523718c5f67f4a7b9b0cfc91c7f3aa7b85c00e0e2020df5"
+    },
+    {
+      "archivo": "sercop/ocds_2026_12.zip",
+      "descargado": "2026-12-19T11:26:47",
+      "bytes": 608330,
+      "sha256": "cf06c2134d6b103e35e8fa8837a140d0592083dac1f962ee0fb2007d32157c74"
     },
     {
       "archivo": "transparencia/895/Numeral_6_2026_08.csv",
@@ -146,8 +158,20 @@
       "sha256": "7dd8e3d8bbee329e3891cf27a2aaf6e6f770e3929069a47a6fe856ad76cefed9"
     },
     {
+      "archivo": "transparencia/895/Numeral_6_2026_11.csv",
+      "descargado": "2026-12-19T11:27:08",
+      "bytes": 74101,
+      "sha256": "665edf6381a3c02c2048fb4b7938481860dca8f8d1b0aa6dd504e308cac1a90c"
+    },
+    {
       "archivo": "transparencia/895/Numeral_7_2026_08.csv",
       "descargado": "2026-10-11T08:38:25",
+      "bytes": 26892,
+      "sha256": "a6c1c92e06c1f1c9f3d3b2bc3aed4368724bd5305a6b191a0347a64bd453418f"
+    },
+    {
+      "archivo": "transparencia/895/Numeral_7_2026_11.csv",
+      "descargado": "2026-12-19T11:27:09",
       "bytes": 26892,
       "sha256": "a6c1c92e06c1f1c9f3d3b2bc3aed4368724bd5305a6b191a0347a64bd453418f"
     },
@@ -158,8 +182,20 @@
       "sha256": "78519fadd02b890bf204113f2b5831455e595a3d07952b5d3f577762c6fa5a01"
     },
     {
+      "archivo": "transparencia/895/Numeral_8_2026_11.csv",
+      "descargado": "2026-12-19T11:27:09",
+      "bytes": 32658,
+      "sha256": "ca99b77a7df48360b082c837bd43282b6b3cda99d8c9afd5191f9d023538f3ee"
+    },
+    {
       "archivo": "transparencia/895/Numeral_9_2026_08.csv",
       "descargado": "2026-10-11T08:38:25",
+      "bytes": 27323,
+      "sha256": "c49d5c8439fa5179e1fd4c63a30f5b1a24925724dde40de3e544d24da2b4df27"
+    },
+    {
+      "archivo": "transparencia/895/Numeral_9_2026_11.csv",
+      "descargado": "2026-12-19T11:27:10",
       "bytes": 27323,
       "sha256": "c49d5c8439fa5179e1fd4c63a30f5b1a24925724dde40de3e544d24da2b4df27"
     },
@@ -290,6 +326,18 @@
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
+      "archivo": "transparencia/895/activa_2026_10.json",
+      "descargado": "2026-12-19T11:27:07",
+      "bytes": 48346,
+      "sha256": "8a2b95f931aa6e5445eca230ab9920154c944c89605574814592e20acf71fa9b"
+    },
+    {
+      "archivo": "transparencia/895/activa_2026_11.json",
+      "descargado": "2026-12-19T11:27:10",
+      "bytes": 48901,
+      "sha256": "356b3bf680a7286c1828ca69e6889790b15afb1b6da50c5688e441cef9fbccc0"
+    },
+    {
       "archivo": "transparencia/895/saip_2025.json",
       "descargado": "2026-10-11T08:38:24",
       "bytes": 204,
@@ -297,9 +345,9 @@
     },
     {
       "archivo": "transparencia/895/saip_2026.json",
-      "descargado": "2026-10-11T10:03:25",
+      "descargado": "2026-12-19T11:27:07",
       "bytes": 204,
-      "sha256": "6c0bff1869454d9bfedc894e2053ff33993c40c63436f4a5c4f2fc42339b3c28"
+      "sha256": "05b5db469a966962532f7673f4037737b4e52ebe4ea65da07e2b4e0481d29d85"
     }
   ]
 }

@@ -17,7 +17,10 @@ Ojo al Gasto es una herramienta de control social (Constitución, art. 95). No e
 | `veeduria proveedor` | Todo lo que un proveedor ganó en el país, por entidad y por monto |
 | `veeduria solicitud` | Una solicitud LOTAIP lista para firmar, con la fecha límite de respuesta |
 | `veeduria plazo` | La fecha límite de respuesta de una solicitud |
+| `veeduria formulario` | La página web [solicitud.html](https://luisreinoso.dev/ojo-al-gasto/solicitud.html): cualquier persona arma su solicitud en el navegador, sin instalar nada. Sus datos no salen de su equipo |
 | `veeduria entidades` | Los RUC de las entidades de un cantón, para preparar su archivo |
+
+¿No programa? Use la [solicitud en línea](https://luisreinoso.dev/ojo-al-gasto/solicitud.html) o la [guía para voluntarios](docs/voluntarios.md).
 
 Sitio: **https://luisreinoso.dev/ojo-al-gasto/** · Ejemplos: [Quito](https://luisreinoso.dev/ojo-al-gasto/quito/publico.html) e [Ibarra](https://luisreinoso.dev/ojo-al-gasto/ibarra/publico.html).
 

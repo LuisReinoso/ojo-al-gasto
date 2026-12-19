@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Ojo al Gasto</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.8 12C4.8 6.2 19.2 6.2 22.2 12C19.2 17.8 4.8 17.8 1.8 12Z' fill='white' stroke='%231c5cab' stroke-width='2.2'/%3E%3Ccircle cx='12' cy='12' r='4.3' fill='%23eb6834'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#1c5cab">
+  <style>
+  :root{color-scheme:light dark;--marca:#1c5cab;--linea:#e3e1dc;--text-muted:#6f6e69}
+  body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:1rem 1.1rem 4rem;color:#0b0b0b;background:#fff}
+  @media (prefers-color-scheme:dark){:root{--marca:#6da7ec;--linea:#383835;--text-muted:#9e9d95}body{color:#fff;background:#121211}a{color:#86b6ef}th{background:#242422!important}td,th{border-color:#383835!important}pre,code{background:#242422!important}blockquote{background:#1a1a19!important}}
+
+    .marca { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+             padding: .7rem 0 .9rem; border-bottom: 1px solid var(--linea, #e3e1dc); margin-bottom: 1.4rem; }
+    .marca-enlace { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; color: inherit; white-space: nowrap; }
+    .marca-logo { width: 34px; height: 34px; flex: none; }
+    .marca-nombre { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; }
+    .marca-lema { color: var(--text-muted, #6f6e69); font-size: .82rem; }
+
+  @media (max-width:520px){.marca-lema{display:none}}
+  a{color:#1c5cab} h1{line-height:1.15} h2{margin-top:2.4rem}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto} th,td{border-bottom:1px solid #e3e1dc;padding:.4rem .5rem;text-align:left;vertical-align:top} th{background:#f3f2ef}
+  pre{background:#f3f2ef;padding:.8rem 1rem;border-radius:8px;overflow-x:auto} code{background:#f3f2ef;padding:.1rem .3rem;border-radius:4px;font-size:.88em}
+  blockquote{margin:1rem 0;padding:.7rem 1rem;background:#f6f7f9;border-radius:8px}
+  header#title-block-header{display:none}
+  footer.pie{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--linea);color:var(--text-muted);font-size:.85rem}
+  </style>
+</head>
+<body>
+<header class="marca">
+  <a class="marca-enlace" href="../index.html" aria-label="Ojo al Gasto: inicio">
+    <svg class="marca-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M1.8 12C4.8 6.2 19.2 6.2 22.2 12C19.2 17.8 4.8 17.8 1.8 12Z" fill="none" stroke="var(--marca, #1c5cab)" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="4.3" fill="#eb6834"/>
+      <circle cx="12" cy="12" r="2" fill="none" stroke="#fff" stroke-width="1.2"/>
+    </svg>
+    <span class="marca-nombre">Ojo al Gasto</span>
+  </a>
+  <span class="marca-lema">Control ciudadano de las compras municipales</span>
+</header>
+<main>
+<header id="title-block-header">
+<h1 class="title">Ojo al Gasto</h1>
+</header>
+<h1 id="revise-la-transparencia-de-su-municipio-guía-para-voluntarios">Revise la transparencia de su municipio: guía para voluntarios</h1>
+<p>Esta guía es para personas que no programan. Necesita un navegador, una hoja de cálculo y unas dos horas por municipio.</p>
+<p>Usted revisa si la entidad publica lo que la ley le obliga a publicar cada mes. No juzga a nadie. Anota lo que encuentra y lo que no encuentra.</p>
+<blockquote>
+<p>Una alerta no es una acusación. Una alerta le dice dónde mirar.</p>
+</blockquote>
+<p>Esta revisión es control social (Constitución, art. 95). No es una veeduría registrada ante el CPCCS. Si quiere formar una veeduría, consulte el procedimiento del CPCCS.</p>
+<h2 id="qué-necesita">Qué necesita</h2>
+<ol>
+<li>La plantilla <a href="https://github.com/LuisReinoso/ojo-al-gasto/blob/main/docs/plantillas/revision-transparencia.csv">revision-transparencia.csv</a>. Ábrala en Google Sheets, Excel o LibreOffice.</li>
+<li>El <a href="https://transparencia.dpe.gob.ec">Portal Nacional de Transparencia</a> de la Defensoría del Pueblo.</li>
+<li>La página web de la entidad.</li>
+</ol>
+<h2 id="qué-dice-la-ley">Qué dice la ley</h2>
+<p>La LOTAIP (RO 2.º Supl. 245, 7-feb-2023) obliga a cada entidad pública a publicar información cada mes, en datos abiertos:</p>
+<ul>
+<li>El art. 19 fija 24 numerales para todas las entidades.</li>
+<li>El art. 24 agrega obligaciones para los GAD: actas del concejo y de sus comisiones, planes de desarrollo y de uso del suelo, y trámites de sus servicios.</li>
+<li>La información del art. 19 debe estar disponible sin ningún requisito previo. La Corte Constitucional declaró inconstitucional la Disposición Transitoria Novena (RO S. 367, 29-may-2024).</li>
+</ul>
+<p>Textos y enlaces en el <a href="marco-legal.html">marco legal</a>.</p>
+<h2 id="pasos">Pasos</h2>
+<ol>
+<li>Escriba en la plantilla el nombre de la entidad y la fecha de su revisión.</li>
+<li>Elija un mes para revisar. Use el penúltimo mes cerrado: el último puede estar todavía en su periodo de publicación.</li>
+<li>Busque la entidad en el Portal Nacional de Transparencia.</li>
+<li>Abra el mes elegido.</li>
+<li>Para cada fila de la plantilla, busque ese numeral.</li>
+<li>Escriba en la columna <code>publicado</code> una de estas palabras: <code>sí</code>, <code>no</code> o <code>incompleto</code>.</li>
+<li>Copie en la columna <code>enlace</code> la dirección exacta del archivo que revisó.</li>
+<li>Escriba en <code>nota</code> lo que vio, sin adjetivos. Ejemplo: "El archivo dice 'no aplica' y no explica por qué".</li>
+<li>Haga lo mismo con las filas del art. 24 en la página web de la entidad.</li>
+<li>Guarde una captura o una copia de cada archivo que no abre o que está vacío. Las páginas cambian.</li>
+</ol>
+<h2 id="cómo-resumir">Cómo resumir</h2>
+<p>Cuente cuántos numerales tienen <code>sí</code>, cuántos <code>incompleto</code> y cuántos <code>no</code>. Escriba el resultado así: "En octubre de 2026, el Municipio de X publicó 18 de 24 numerales del art. 19. Faltan los numerales 9, 11 y 17".</p>
+<p>No sume puntos ni haga un índice con pesos. Un índice con pesos inventados puede ordenar mal a las entidades. Así le pasó a <a href="https://github.com/ManvGit17/tenderwatch">tenderwatch</a>, un proyecto de Paraguay: según su README, su puntaje de reglas con pesos no ordenó a los proveedores mejor que el azar (AUC 0,42, revisado el 19-dic-2026). Cuente y muestre lo que falta.</p>
+<h2 id="qué-hacer-con-lo-que-falta">Qué hacer con lo que falta</h2>
+<ol>
+<li>Revise otra vez el mes siguiente. Un archivo puede faltar por un error puntual.</li>
+<li>Si sigue faltando, pida la información con una solicitud de acceso. Use la <a href="https://luisreinoso.dev/ojo-al-gasto/solicitud.html">solicitud en línea de Ojo al Gasto</a>: sus datos no salen de su equipo.</li>
+<li>Si la entidad no publica ni responde, puede presentar una queja ante la Defensoría del Pueblo (Reglamento LOTAIP, art. 26).</li>
+</ol>
+<h2 id="datos-personales">Datos personales</h2>
+<p><strong>AVISO:</strong> algunos numerales tienen datos de personas. El numeral 2 trae el distributivo de personal y el 3 las remuneraciones.</p>
+<ul>
+<li>Revise si el archivo existe y si está completo. No copie nombres, cédulas ni sueldos a su plantilla.</li>
+<li>No publique esos archivos ni partes de ellos, tampoco en capturas. Enlace al archivo oficial.</li>
+<li>Si guarda capturas de los numerales 2 o 3 como respaldo, no las comparta.</li>
+<li>Si un archivo muestra datos que no debería mostrar, como cédulas de ciudadanos, anótelo como "publica datos personales" y no lo copie. Avise a la entidad.</li>
+</ul>
+<p>La LOPDP (art. 10) pide usar solo los datos necesarios para el fin. Para esta revisión, ese fin es saber si la entidad publica, no quién trabaja ahí.</p>
+<h2 id="cómo-compartir-el-resultado">Cómo compartir el resultado</h2>
+<ul>
+<li>Comparta la plantilla con sus columnas <code>publicado</code>, <code>enlace</code> y <code>nota</code>.</li>
+<li>Ponga la fecha de la revisión y el mes revisado.</li>
+<li>Diga qué no pudo revisar y por qué. Ejemplo: "El portal no cargó el 3 de noviembre".</li>
+<li>Antes de publicar una nota de prensa, lea <a href="periodistas.html">De una alerta a una nota</a>.</li>
+</ul>
+<footer class="pie">Ojo al Gasto · herramienta libre (licencia MIT)</footer>
+</main>
+</body>
+</html>

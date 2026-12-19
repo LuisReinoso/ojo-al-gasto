@@ -48,8 +48,12 @@
 {% endfor %}
 </div>
 
+<h2>Pida información</h2>
+<p><a href="solicitud.html">Arme una solicitud de acceso a la información</a> lista para imprimir y firmar, para cualquier entidad pública. Sus datos no salen de su equipo.</p>
+
 <h2>Para periodistas y veedurías</h2>
 <ul>
+  <li><a href="guia/voluntarios.html">Revise la transparencia de su municipio</a>: guía y plantilla para voluntarios, sin programar.</li>
   <li><a href="guia/periodistas.html">De una alerta a una nota</a>: verificar, pedir la versión de la entidad y reducir el riesgo legal.</li>
   <li>Informes técnicos con todas las alertas: {% for c in ciudades %}<a href="{{ c.carpeta }}/informe.html">{{ c.canton }}</a>{{ ", " if not loop.last }}{% endfor %}.</li>
   <li><a href="guia/ejemplo-contraloria.html">Leer con OCR un informe escaneado de la Contraloría</a>.</li>

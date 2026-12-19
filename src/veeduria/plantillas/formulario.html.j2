@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Pida información a su municipio: carta lista para firmar | Ojo al Gasto</title>
+<meta name="description" content="Escriba qué quiere saber y obtenga una solicitud de acceso a la información pública (LOTAIP) lista para imprimir y firmar. Sus datos no salen de su equipo.">
+<meta name="theme-color" content="#1c5cab">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39;%3E%3Cpath d=&#39;M1.8 12C4.8 6.2 19.2 6.2 22.2 12C19.2 17.8 4.8 17.8 1.8 12Z&#39; fill=&#39;white&#39; stroke=&#39;%231c5cab&#39; stroke-width=&#39;2.2&#39;/%3E%3Ccircle cx=&#39;12&#39; cy=&#39;12&#39; r=&#39;4.3&#39; fill=&#39;%23eb6834&#39;/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light dark; --marca: #1c5cab; --linea: #e3e1dc; --text-muted: #6f6e69; --fondo: #fff; --tarjeta: #fcfcfb; --texto: #0b0b0b; --aviso: #fff6e0; --error: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --marca: #6da7ec; --linea: #383835; --text-muted: #9e9d95; --fondo: #121211; --tarjeta: #1a1a19; --texto: #fff; --aviso: #2b2416; --error: #ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 1rem 1.1rem 4rem; }
+  .marca { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: .7rem 0 .9rem; border-bottom: 1px solid var(--linea); margin-bottom: 1.4rem; }
+  .marca-enlace { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; color: inherit; white-space: nowrap; }
+  .marca-logo { width: 34px; height: 34px; flex: none; }
+  .marca-nombre { font-weight: 800; font-size: 1.15rem; }
+  .marca-lema { color: var(--text-muted); font-size: .82rem; }
+  @media (max-width: 520px) { .marca-lema { display: none; } }
+  h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); line-height: 1.1; margin: 1rem 0 .6rem; font-weight: 800; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; }
+  a { color: var(--marca); }
+  .sub, .muted { color: var(--text-muted); }
+  .muted { font-size: .9rem; }
+  .privado { background: var(--aviso); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0 1.4rem; }
+  fieldset { border: 1px solid var(--linea); border-radius: 14px; padding: .4rem 1rem 1rem; margin: 0 0 1.2rem; background: var(--tarjeta); }
+  legend { font-weight: 800; padding: 0 .4rem; }
+  label { display: block; font-weight: 600; margin: .9rem 0 .25rem; }
+  .ayuda { display: block; font-weight: 400; color: var(--text-muted); font-size: .88rem; }
+  input, select, textarea { width: 100%; font: inherit; padding: .6rem .7rem; border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: inherit; }
+  textarea { min-height: 9rem; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #eb6834; outline-offset: 2px; }
+  .error { color: var(--error); font-size: .9rem; margin: .3rem 0 0; }
+  .botones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  button { font: inherit; font-weight: 700; border-radius: 10px; padding: .7rem 1.1rem; border: 2px solid var(--marca); background: var(--marca); color: #fff; cursor: pointer; }
+  button.secundario { background: transparent; color: var(--marca); }
+  #carta { background: #fff; color: #111; border: 1px solid var(--linea); border-radius: 6px; padding: 2rem 1.6rem; font: 12pt/1.5 Georgia, "Times New Roman", serif; }
+  #carta .der { text-align: right; }
+  #carta .pedido { white-space: pre-wrap; border-left: 3px solid #333; padding-left: .8em; }
+  #carta .firma { margin-top: 3rem; }
+  ol li { margin: .4rem 0; }
+  @media print {
+    body { background: #fff; }
+    main > *:not(#resultado) { display: none !important; }
+    #resultado > *:not(#carta) { display: none !important; }
+    #carta { border: 0; padding: 0; }
+    main { max-width: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="marca">
+  <a class="marca-enlace" href="index.html" aria-label="Ojo al Gasto: inicio">
+    <svg class="marca-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M1.8 12C4.8 6.2 19.2 6.2 22.2 12C19.2 17.8 4.8 17.8 1.8 12Z" fill="none" stroke="var(--marca, #1c5cab)" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="4.3" fill="#eb6834"/>
+      <circle cx="12" cy="12" r="2" fill="none" stroke="#fff" stroke-width="1.2"/>
+    </svg>
+    <span class="marca-nombre">Ojo al Gasto</span>
+  </a>
+  <span class="marca-lema">Control ciudadano de las compras municipales</span>
+</header>
+
+<h1>Pida información a su municipio</h1>
+<p class="sub">Llene este formulario y obtenga una carta de acceso a la información pública lista para imprimir y firmar. Cualquier persona puede pedir información y no tiene que explicar para qué la quiere (LOTAIP, art. 31).</p>
+
+<p class="privado" id="aviso-privacidad"><b>Sus datos no salen de su equipo.</b> La carta se arma aquí mismo, en su navegador. Esta página no tiene servidor, no guarda nada, no usa cookies ni analítica, y no envía lo que escribe a ninguna parte. Al cerrarla, se borra. Si copia la carta o la guarda en PDF, esa copia queda en su equipo o en su portapapeles.</p>
+
+<form id="formulario" novalidate autocomplete="off" translate="no">
+  <fieldset>
+    <legend>1. ¿A quién le pregunta?</legend>
+    <label for="preset">Entidad</label>
+    <select id="preset">
+      {% for e in entidades %}<option value="{{ loop.index0 }}">{{ e.nombre }}</option>
+      {% endfor %}<option value="otra">Otra entidad (escribir el nombre)</option>
+    </select>
+    <div id="bloque-otra" hidden>
+      <label for="entidad">Nombre de la entidad <span class="ayuda">Por ejemplo: GAD Municipal del cantón Cuenca</span></label>
+      <input id="entidad" spellcheck="false" maxlength="200">
+      <label for="ciudad">Ciudad donde la presenta</label>
+      <input id="ciudad" spellcheck="false" maxlength="80">
+    </div>
+    <p class="error" id="error-entidad" hidden>Escriba el nombre de la entidad.</p>
+    <label for="autoridad">Nombre y cargo de la autoridad <span class="ayuda">Opcional. Si lo deja vacío, la carta va a la "Máxima autoridad", que también es válido.</span></label>
+    <input id="autoridad" spellcheck="false" maxlength="200" placeholder="Ejemplo: Alcalde o alcaldesa del cantón">
+  </fieldset>
+
+  <fieldset>
+    <legend>2. ¿Qué información pide?</legend>
+    <label for="pedido">Información que pide <span class="ayuda">Sea concreto: periodo, dependencia, número de contrato o de proceso. Pida documentos o datos, no opiniones.</span></label>
+    <textarea id="pedido" spellcheck="false" maxlength="4000" required></textarea>
+    <p class="error" id="error-pedido" hidden>Escriba qué información pide.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Sus datos para la carta</legend>
+    <p class="muted">La ley pide identificar a quien solicita y un medio para responder. Solo aparecen en la carta que usted imprime.</p>
+    <label for="nombre">Nombres y apellidos</label>
+    <input id="nombre" spellcheck="false" maxlength="120" required autocomplete="off">
+    <p class="error" id="error-nombre" hidden>Escriba su nombre.</p>
+    <label for="tipo-doc">Documento de identidad <span class="ayuda">La ley pide identificarse (LOTAIP, art. 32). Si no tiene cédula ecuatoriana, use su pasaporte.</span></label>
+    <select id="tipo-doc">
+      <option value="cedula">Cédula de ciudadanía</option>
+      <option value="pasaporte">Pasaporte</option>
+    </select>
+    <label for="cedula">Número del documento</label>
+    <input id="cedula" maxlength="20" inputmode="numeric" required autocomplete="off" spellcheck="false">
+    <p class="error" id="error-cedula" hidden></p>
+    <label for="correo">Correo para recibir la respuesta</label>
+    <input id="correo" spellcheck="false" type="email" maxlength="120" required autocomplete="off">
+    <p class="error" id="error-correo" hidden>Revise el correo: debe tener la forma nombre@dominio.ec</p>
+    <label for="telefono">Teléfono <span class="ayuda">Opcional</span></label>
+    <input id="telefono" spellcheck="false" maxlength="20" inputmode="tel" autocomplete="off">
+    <label for="fecha">Fecha en que la va a presentar</label>
+    <input id="fecha" type="date" required>
+  </fieldset>
+
+  <div class="botones">
+    <button type="button" id="armar">Ver la carta</button>
+    <button type="button" id="borrar" class="secundario">Borrar todo</button>
+  </div>
+</form>
+
+<section id="resultado" hidden aria-live="polite">
+  <h2>Su carta</h2>
+  <p class="muted">Revísela. Si algo no está bien, corríjalo arriba y vuelva a tocar "Ver la carta".</p>
+  <div class="botones">
+    <button type="button" id="imprimir">Imprimir o guardar en PDF</button>
+    <button type="button" id="copiar" class="secundario">Copiar el texto</button>
+  </div>
+  <p class="muted" id="copiado" hidden>Texto copiado. Puede pegarlo en el formulario en línea del Portal Nacional de Transparencia.</p>
+  <article id="carta" translate="no" spellcheck="false"></article>
+
+  <h2>Qué hacer ahora</h2>
+  <ol>
+    <li>Imprima la carta, fírmela y llévela a la ventanilla de la entidad. Pida que le sellen una copia con la fecha. También puede presentarla en línea en el <a href="{{ l.portal }}" rel="noopener noreferrer" target="_blank">Portal Nacional de Transparencia</a>.</li>
+    <li>Guarde el comprobante. Desde esa fecha corre el plazo.</li>
+    <li id="plazos"></li>
+    <li>Si no le responden: {{ l.si_no_responde }}</li>
+  </ol>
+</section>
+
+<h2>Antes de pedir</h2>
+<ul>
+  <li>Mire si la información ya está publicada en la sección de transparencia de la entidad o en el <a href="{{ l.portal }}" rel="noopener noreferrer" target="_blank">Portal Nacional de Transparencia</a>.</li>
+  <li>Una pregunta no es una acusación. Pida documentos y datos; no afirme en la carta que alguien cometió una falta.</li>
+  <li>¿No sabe qué pedir? Vea las preguntas sugeridas para <a href="quito/publico.html#preguntar">Quito</a> e <a href="ibarra/publico.html#preguntar">Ibarra</a>.</li>
+</ul>
+<p class="muted">Herramienta libre (licencia MIT). Textos legales y plazos tomados de <code>normas.toml</code> en el <a href="https://github.com/LuisReinoso/ojo-al-gasto" rel="noopener noreferrer">código</a>. Es una ayuda para redactar, no asesoría legal.</p>
+
+</main>
+<script>
+"use strict";
+const NORMAS = {{ normas_json|safe }};
+const ENTIDADES = {{ entidades_json|safe }};
+
+// --- plazos (mismo cálculo que veeduria/solicitud.py, probado en tests) ---
+function aFecha(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+function aIso(f) { return f.toISOString().slice(0, 10); }
+function masDias(f, n) { const r = new Date(f.getTime()); r.setUTCDate(r.getUTCDate() + n); return r; }
+function sumarDiasHabiles(inicio, dias, noLaborables) {
+  let d = inicio, contados = 0;
+  while (contados < dias) {
+    d = masDias(d, 1);
+    const sem = d.getUTCDay();
+    if (sem !== 0 && sem !== 6 && !noLaborables.has(aIso(d))) contados += 1;
+  }
+  return d;
+}
+function calcularPlazos(presentacionIso, feriadosLocales) {
+  const p = NORMAS.plazos;
+  const nl = new Set(NORMAS.feriados.concat(feriadosLocales || []));
+  const pres = aFecha(presentacionIso);
+  const calendario = masDias(pres, p.respuesta);
+  const habiles = sumarDiasHabiles(pres, p.respuesta, nl);
+  const y = pres.getUTCFullYear();
+  const necesarios = [y].concat(pres.getUTCMonth() === 11 ? [y + 1] : []);
+  return {
+    presentacion: aIso(pres),
+    calendario: aIso(calendario),
+    calendario_prorroga: aIso(masDias(calendario, p.prorroga)),
+    habiles: aIso(habiles),
+    habiles_prorroga: aIso(sumarDiasHabiles(habiles, p.prorroga, nl)),
+    feriados_conocidos: necesarios.every(a => NORMAS.anios_feriados.includes(a)),
+  };
+}
+// --- fin plazos ---
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function fechaLarga(iso) { const f = aFecha(iso); return `${f.getUTCDate()} de ${MESES[f.getUTCMonth()]} de ${f.getUTCFullYear()}`; }
+
+// Cédula ecuatoriana: provincia 01-24 o 30, tercer dígito menor que 6 y dígito verificador módulo 10.
+function cedulaValida(c) {
+  if (!/^\d{10}$/.test(c)) return false;
+  const prov = Number(c.slice(0, 2));
+  if (!((prov >= 1 && prov <= 24) || prov === 30) || Number(c[2]) >= 6) return false;
+  let suma = 0;
+  for (let i = 0; i < 9; i++) { let v = Number(c[i]) * (i % 2 === 0 ? 2 : 1); if (v > 9) v -= 9; suma += v; }
+  return (10 - (suma % 10)) % 10 === Number(c[9]);
+}
+
+const $ = id => document.getElementById(id);
+function hoyLocal() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+
+function entidadElegida() {
+  const v = $("preset").value;
+  if (v === "otra") return { nombre: $("entidad").value.trim(), canton: $("ciudad").value.trim(), feriados_locales: [] };
+  return ENTIDADES[Number(v)];
+}
+
+function mostrarError(id, texto) { const e = $(id); if (texto) e.textContent = texto; e.hidden = false; }
+function limpiarErrores() { document.querySelectorAll(".error").forEach(e => { e.hidden = true; }); }
+
+function parrafo(texto, clase) { const p = document.createElement("p"); if (clase) p.className = clase; p.textContent = texto; return p; }
+
+function armar() {
+  limpiarErrores();
+  const e = entidadElegida();
+  const d = {
+    pedido: $("pedido").value.trim(), nombre: $("nombre").value.trim().replace(/\s+/g, " "),
+    tipoDoc: $("tipo-doc").value,
+    cedula: $("tipo-doc").value === "cedula" ? $("cedula").value.replace(/\D/g, "") : $("cedula").value.trim().toUpperCase().replace(/\s+/g, ""),
+    correo: $("correo").value.trim(),
+    telefono: $("telefono").value.trim(), fecha: $("fecha").value || hoyLocal(),
+    autoridad: $("autoridad").value.trim(),
+  };
+  let ok = true;
+  if (!e.nombre) { ok = false; $("bloque-otra").hidden = false; mostrarError("error-entidad"); }
+  if (!d.pedido) { ok = false; mostrarError("error-pedido", "Escriba qué información pide."); }
+  if (!d.nombre) { ok = false; mostrarError("error-nombre"); }
+  if (d.tipoDoc === "cedula" && !cedulaValida(d.cedula)) { ok = false; mostrarError("error-cedula", "Revise la cédula: deben ser 10 dígitos y el último no coincide con los demás."); }
+  if (d.tipoDoc === "pasaporte" && !/^[A-Z0-9-]{5,20}$/.test(d.cedula)) { ok = false; mostrarError("error-cedula", "Revise el pasaporte: entre 5 y 20 letras o números."); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) { ok = false; mostrarError("error-correo"); }
+  if (!ok) { const primero = document.querySelector(".error:not([hidden])"); if (primero) primero.previousElementSibling.focus(); return; }
+
+  const l = NORMAS.textos;
+  const p = calcularPlazos(d.fecha, e.feriados_locales);
+  const carta = $("carta");
+  carta.replaceChildren();
+  carta.append(parrafo(`${e.canton ? e.canton + ", " : ""}${fechaLarga(d.fecha)}`, "der"));
+  const dest = document.createElement("p");
+  [d.autoridad || "Máxima autoridad", e.nombre, "Presente.-"].forEach((t, i) => { if (i) dest.append(document.createElement("br")); dest.append(t); });
+  carta.append(dest);
+  const asunto = document.createElement("p"); const b = document.createElement("b"); b.textContent = "Asunto: Solicitud de acceso a la información pública"; asunto.append(b); carta.append(asunto);
+  const doc = d.tipoDoc === "cedula" ? "cédula de ciudadanía" : "pasaporte";
+  carta.append(parrafo(`Yo, ${d.nombre}, con ${doc} No. ${d.cedula}, en ejercicio del derecho de acceso a la información pública reconocido en ${l.base_derecho}, solicito comedidamente que se me entregue la siguiente información:`));
+  carta.append(parrafo(d.pedido, "pedido"));
+  carta.append(parrafo(`Pido que la información se entregue en formato digital y abierto (hojas de cálculo CSV o XLSX para los datos, y PDF para los documentos), según ${l.base_formato}. Si alguna parte de la información estuviera clasificada como reservada o confidencial, solicito que se me indique la resolución que lo dispone y que se entregue el resto, conforme al ${l.base_reserva}.`));
+  carta.append(parrafo(`${l.texto_plazo_solicitud} Contado en días calendario desde la presentación de esta solicitud, como lo lee la Defensoría del Pueblo, el plazo vence el ${fechaLarga(p.calendario)}, o el ${fechaLarga(p.calendario_prorroga)} si la entidad notifica una prórroga motivada.`));
+  carta.append(parrafo(`Recibiré la respuesta en el correo electrónico ${d.correo}${d.telefono ? " y en el teléfono " + d.telefono : ""}.`));
+  carta.append(parrafo("Atentamente,"));
+  const firma = document.createElement("p"); firma.className = "firma";
+  ["______________________________", d.nombre, (d.tipoDoc === "cedula" ? "C.C. " : "Pasaporte ") + d.cedula].forEach((t, i) => { if (i) firma.append(document.createElement("br")); firma.append(t); });
+  carta.append(firma);
+
+  let txt = `Debe responder hasta el ${fechaLarga(p.calendario)} (${NORMAS.plazos.respuesta} días calendario, como lo lee la Defensoría del Pueblo), o hasta el ${fechaLarga(p.calendario_prorroga)} si le avisa una prórroga. Si la entidad alega días hábiles, la fecha más tardía es el ${fechaLarga(p.habiles)} (con prórroga, ${fechaLarga(p.habiles_prorroga)}). Para reclamar sin discusión, espere a que pase también esa fecha.`;
+  if (!p.feriados_conocidos) txt += " No tenemos el calendario de feriados de ese año: revise las fechas en días hábiles.";
+  $("plazos").textContent = txt;
+
+  $("resultado").hidden = false;
+  $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function textoCarta() { return Array.from($("carta").children).map(n => n.innerText).join("\n\n"); }
+
+$("preset").addEventListener("change", () => { $("bloque-otra").hidden = $("preset").value !== "otra"; });
+$("tipo-doc").addEventListener("change", () => { $("cedula").inputMode = $("tipo-doc").value === "cedula" ? "numeric" : "text"; });
+$("armar").addEventListener("click", armar);
+$("imprimir").addEventListener("click", () => window.print());
+$("copiar").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(textoCarta()); $("copiado").hidden = false; }
+  catch (_) { const r = document.createRange(); r.selectNodeContents($("carta")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+$("borrar").addEventListener("click", () => { $("formulario").reset(); $("fecha").value = hoyLocal(); $("carta").replaceChildren(); $("resultado").hidden = true; limpiarErrores(); });
+
+// El texto del pedido y la entidad pueden venir en el enlace (?pedido=...&entidad=quito)
+// desde las preguntas sugeridas. Nunca se leen ni se escriben datos personales en la URL.
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get("pedido")) $("pedido").value = q.get("pedido").slice(0, 4000);
+  const idx = ENTIDADES.findIndex(e => e.clave === q.get("entidad"));
+  if (idx >= 0) $("preset").value = String(idx);
+  $("bloque-otra").hidden = $("preset").value !== "otra";
+  $("fecha").value = hoyLocal();
+})();
+</script>
+</body>
+</html>

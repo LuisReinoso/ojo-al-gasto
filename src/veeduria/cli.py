@@ -3,6 +3,7 @@
     veeduria auditar entidades/quito.toml --anios 2025 2026
     veeduria entidades "ibarra"
     veeduria solicitud entidades/quito.toml --pedido "..." --nombre "..." --cedula "..." --correo "..."
+    veeduria formulario
     veeduria plazo 2026-10-12
 """
 
@@ -172,6 +173,16 @@ def cmd_solicitud(a: argparse.Namespace) -> None:
         print(f"Generado: {r.resolve()}")
 
 
+def cmd_formulario(a: argparse.Namespace) -> None:
+    entidades = []
+    for ruta in sorted(a.entidades.glob("*.toml")):
+        e = cargar_entidad(ruta)
+        e["clave"] = ruta.stem
+        entidades.append(e)
+    ruta = solicitud.generar_formulario(cfg=cargar_configuracion(), entidades=entidades, destino=a.salida)
+    print(f"Generado: {ruta.resolve()}")
+
+
 def cmd_plazo(a: argparse.Namespace) -> None:
     cfg = cargar_configuracion()
     locales = cargar_entidad(a.entidad).get("feriados_locales") if a.entidad else None
@@ -231,6 +242,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--formato", choices=["md", "html", "ambos"], default="ambos")
     p.add_argument("--salida", type=Path, default=Path("solicitudes"))
     p.set_defaults(func=cmd_solicitud)
+
+    p = sub.add_parser("formulario", help="genera la página web que arma solicitudes LOTAIP en el navegador")
+    p.add_argument("--entidades", type=Path, default=Path("entidades"), help="carpeta con los .toml de entidades")
+    p.add_argument("--salida", type=Path, default=Path("informes/solicitud.html"))
+    p.set_defaults(func=cmd_formulario)
 
     p = sub.add_parser("plazo", help="calcula hasta cuándo debe responder la entidad una solicitud")
     p.add_argument("fecha", type=_fecha, help="fecha de presentación AAAA-MM-DD")

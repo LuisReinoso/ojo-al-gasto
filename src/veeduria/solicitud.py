@@ -6,6 +6,7 @@ sin tocar código si cambia la norma.
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from datetime import date, timedelta
@@ -107,3 +108,43 @@ def generar(*, entidad: dict, autoridad: dict | None, pedido: str, nombre: str, 
         ruta.write_text(env.get_template("solicitud.html.j2").render(**ctx), encoding="utf-8")
         rutas.append(ruta)
     return rutas
+
+
+def _json_seguro(obj) -> str:
+    """JSON para incrustar en <script>: sin cierres de etiqueta ni separadores raros."""
+    t = json.dumps(obj, ensure_ascii=False, sort_keys=True)
+    return t.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def datos_formulario(cfg: dict, entidades: list[dict]) -> tuple[dict, list[dict]]:
+    """Lo que la página web necesita de normas.toml y de las entidades. Nada personal."""
+    l = cfg["lotaip"]
+    normas = {
+        "plazos": {"respuesta": l["plazos"]["respuesta"], "prorroga": l["plazos"]["prorroga"]},
+        "feriados": sorted(f for fechas in cfg.get("feriados", {}).values() for f in fechas),
+        "anios_feriados": sorted(int(a) for a in cfg.get("feriados", {})),
+        "textos": {k: l[k] for k in ("base_derecho", "base_formato", "base_reserva", "texto_plazo_solicitud")},
+    }
+    presets = [
+        {"clave": e["clave"], "nombre": e["nombre"], "canton": e.get("canton", ""),
+         "feriados_locales": list(e.get("feriados_locales", []))}
+        for e in entidades
+    ]
+    return normas, presets
+
+
+def generar_formulario(*, cfg: dict, entidades: list[dict], destino: Path) -> Path:
+    """Página estática que arma la solicitud en el navegador de quien la usa.
+
+    Los datos personales (nombre, cédula, correo) nunca salen del equipo: la página
+    no tiene servidor, no hace peticiones de red, no guarda nada y no los pone en la URL.
+    """
+    env = Environment(loader=PackageLoader("veeduria", "plantillas"), autoescape=select_autoescape(["html.j2"]))
+    normas, presets = datos_formulario(cfg, entidades)
+    html = env.get_template("formulario.html.j2").render(
+        entidades=presets, l=cfg["lotaip"],
+        normas_json=_json_seguro(normas), entidades_json=_json_seguro(presets),
+    )
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(html, encoding="utf-8")
+    return destino
