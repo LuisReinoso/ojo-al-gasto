@@ -79,7 +79,7 @@ La entidad tiene 10 días para responder, prorrogables 5 (LOTAIP, art. 34). El c
 | `alertas.csv`, `procesos.csv`, `proveedores.csv` | Datos para análisis propio |
 | `procedencia.json` | Archivos oficiales usados, con fecha y huella SHA-256 |
 
-**AVISO:** el RUC de una persona natural contiene su cédula. Todos los archivos lo muestran enmascarado. En las alertas, el informe técnico y `proveedores.csv`, una persona natural aparece como "Persona natural": una alerta describe un patrón de la entidad, no una conducta del proveedor. `procesos.csv` conserva el nombre, igual que el dato oficial del SERCOP. La opción `--datos-completos` guarda una copia sin cambios en `./privado`. No publique esa copia.
+**AVISO:** el RUC de una persona natural contiene su cédula. Todos los archivos lo muestran enmascarado. En todos los archivos públicos (alertas, informe técnico, `procesos.csv` y `proveedores.csv`), una persona natural aparece como "Persona natural": una alerta describe un patrón de la entidad, no una conducta del proveedor. El nombre sigue en la ficha oficial del SERCOP, enlazada en cada proceso (columna `url_sercop`). La opción `--datos-completos` guarda una copia sin cambios en `./privado`. No publique esa copia.
 
 ## Límites
 

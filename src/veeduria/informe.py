@@ -245,7 +245,9 @@ def escribir(destino: Path, ctx: dict) -> tuple[Path, list[str]]:
     if not alertas_completas.empty and "grupo" not in alertas_completas:
         alertas_completas["grupo"] = None
     alertas = privacidad.enmascarar(privacidad.anonimizar_personas(alertas_completas))
-    procesos_pub = privacidad.enmascarar(ctx["procesos"])
+    # Sin el nombre de personas naturales: con el RUC enmascarado no basta si el nombre
+    # queda al lado (LOPDP art. 10). El nombre está en la ficha oficial (url_sercop).
+    procesos_pub = privacidad.enmascarar(privacidad.anonimizar_personas(ctx["procesos"]))
     proveedores_pub = privacidad.enmascarar(privacidad.anonimizar_personas(ctx["proveedores"]))
     grupos = {regla: g for regla, g in alertas.groupby("regla")} if not alertas.empty else {}
     r = {**ctx["r"], "mayores": privacidad.enmascarar(privacidad.anonimizar_personas(ctx["r"]["mayores"]))}

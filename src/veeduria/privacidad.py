@@ -54,7 +54,7 @@ def _ruc_lista(ruc) -> list[str]:
 
 
 def anonimizar_personas(df: pd.DataFrame) -> pd.DataFrame:
-    """En tablas de alertas: reemplaza el nombre de un proveedor persona natural por una etiqueta.
+    """En las tablas públicas (alertas, procesos, proveedores): reemplaza el nombre de un proveedor persona natural por una etiqueta.
 
     Las alertas señalan un patrón de la entidad, no una conducta del proveedor. Para no exponer
     a personas naturales junto a una alerta, se publica "Persona natural" y su RUC enmascarado.

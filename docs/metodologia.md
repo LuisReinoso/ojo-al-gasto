@@ -55,7 +55,7 @@ Control: en todo el país ningún proceso de menor cuantía de bienes y servicio
 
 ## Privacidad
 
-El RUC de una persona natural contiene su cédula. La herramienta lo enmascara en todos los archivos (LOPDP, art. 10). En las alertas, el informe técnico y la lista de proveedores, una persona natural aparece como "Persona natural". La razón: una alerta describe un patrón de la entidad, no una conducta del proveedor. `procesos.csv` conserva el nombre, igual que el dato oficial del SERCOP.
+El RUC de una persona natural contiene su cédula. La herramienta lo enmascara en todos los archivos (LOPDP, art. 10). En todos los archivos públicos (alertas, informe técnico, lista de proveedores y `procesos.csv`), una persona natural aparece como "Persona natural". La razón: una alerta describe un patrón de la entidad, no una conducta del proveedor. Desde el 19 de diciembre de 2026, `procesos.csv` tampoco lleva el nombre: junto al resto de archivos permitía identificar a la persona. El nombre sigue en la ficha oficial del SERCOP, enlazada en la columna `url_sercop`.
 
 ## Lo que la herramienta no ve
 

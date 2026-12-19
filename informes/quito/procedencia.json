@@ -1,7 +1,7 @@
 {
   "herramienta": "veeduria-ec desarrollo",
   "comando": null,
-  "generado": "2026-12-19T11:27:05",
+  "generado": "2026-12-19T11:45:54",
   "fuentes": {
     "SERCOP (OCDS, CC BY 3.0 EC)": "https://datosabiertos.compraspublicas.gob.ec/PLATAFORMA/datos-abiertos",
     "Portal Nacional de Transparencia (Defensoría del Pueblo)": "https://transparencia.dpe.gob.ec"
@@ -327,13 +327,13 @@
     },
     {
       "archivo": "transparencia/972/activa_2026_10.json",
-      "descargado": "2026-12-19T11:27:02",
+      "descargado": "2026-12-19T11:45:52",
       "bytes": 50468,
       "sha256": "5bc9d5a3205ca3268dbb927448c9a5c2dd13dcfb48dfb7b06fb197be679ee192"
     },
     {
       "archivo": "transparencia/972/activa_2026_11.json",
-      "descargado": "2026-12-19T11:27:05",
+      "descargado": "2026-12-19T11:45:54",
       "bytes": 50653,
       "sha256": "5a259fba6708fcb93dcb8dfe2ccb5439ad85754a95ce701f795924ff94662cdc"
     },
@@ -345,7 +345,7 @@
     },
     {
       "archivo": "transparencia/972/saip_2026.json",
-      "descargado": "2026-12-19T11:27:02",
+      "descargado": "2026-12-19T11:45:53",
       "bytes": 210,
       "sha256": "bb0bc4087c274ef7262f9b2d728f84e280812a1f85e8727c1feb186bf534a8df"
     }

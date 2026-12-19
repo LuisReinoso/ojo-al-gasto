@@ -50,3 +50,38 @@ def test_informe_completo_con_lotaip(tmp_path):
     assert "17********001" in alertas_csv and "Persona natural" in alertas_csv
     # Las alertas no nombran a personas naturales.
     assert ",PROV," not in alertas_csv and ">PROV<" not in (tmp_path / "informe.html").read_text(encoding="utf-8")
+
+
+def test_csv_publicos_no_nombran_personas_naturales(tmp_path):
+    """Ningún CSV público trae el nombre de un proveedor persona natural (LOPDP art. 10).
+
+    Hasta el 19-dic-2026 procesos.csv enmascaraba el RUC pero dejaba el nombre:
+    cruzando por ocid con alertas.csv se recuperaba a la persona. El nombre sigue en
+    la ficha oficial del SERCOP, enlazada en cada fila.
+    """
+    procesos = tabla(
+        proceso("a", "2025-03-01", 60_000, proveedor="1712345670001"),           # persona natural
+        proceso("b", "2025-03-20", 55_000, proveedor="1792508215001"),           # sociedad
+        proceso("c", "2026-02-01", 80_000, proveedor="1712345670001 | 1792508215001", tipo="Licitación", oferentes=1),
+    )
+    procesos["proveedor"] = ["ANA PEREZ", "EMPRESA S.A.", "ANA PEREZ | EMPRESA S.A."]
+    cfg = cargar_configuracion()
+    alertas, base = reglas.todas(procesos, procesos, cfg)
+    ctx = {
+        "e": {"nombre": "GAD de prueba", "canton": "Prueba", "rucs": [{"ruc": "1760003410001", "nombre": "GAD"}]},
+        "anios": [2025, 2026], "procesos": procesos, "alertas": alertas,
+        "r": reglas.resumen(procesos), "tasas": reglas.tasas_comparadas(procesos, base),
+        "proveedores": reglas.concentracion(procesos),
+        "regimenes": [reglas.Regimen.desde_config(r) for r in cfg["contratacion"]["regimenes"]],
+        "base_procesos": len(procesos), "dia_limite": 0, "cumplimiento": None, "saip": None,
+        "ppto": None, "contraloria": None, "calidad": None, "cruce": None,
+    }
+    informe.escribir(tmp_path, ctx)
+    for f in tmp_path.glob("*.csv"):
+        texto = f.read_text(encoding="utf-8-sig")
+        assert "ANA PEREZ" not in texto, f.name
+        assert "1712345670001" not in texto, f.name
+    pub = pd.read_csv(tmp_path / "procesos.csv", dtype=str)
+    assert list(pub["proveedor"]) == ["Persona natural", "EMPRESA S.A.", "Varios proveedores (incluye personas naturales)"]
+    for f in tmp_path.glob("*.html"):
+        assert "ANA PEREZ" not in f.read_text(encoding="utf-8"), f.name
